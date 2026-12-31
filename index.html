@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missive, a programming language design</title>
+<meta name="claude:search" content="Design draft of Missive, a new programming language with Smalltalk syntax, Kotlin null safety and compilation to JavaScript. Short code examples such as Fibonacci on a dark page.">
+<style>
+body{margin:0;background:#1a1a1a;color:#ebdbb2;font:16px/1.6 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:24px 16px}
+h1{color:#fe8019;font-size:40px;margin:0}
+h2{font-size:18px;margin:28px 0 8px;color:#fabd2f}
+pre{background:#282828;border:1px solid #504945;padding:14px;overflow-x:auto;font:14px/1.5 ui-monospace,monospace;margin:0}
+a{color:#83a598}
+</style>
+</head>
+<body>
+<main>
+<a href="https://arthurhenrique.tech/">Back to portfolio</a>
+<h1>Missive</h1>
+<p>A small language where everything is a message. Syntax from Smalltalk, null safety from Kotlin, designed to compile to JavaScript like PureScript.</p>
+<p>This is a design draft: there is no compiler yet, so these examples don’t run.</p>
+
+<h2>Hello, world</h2>
+<pre>'Hello, world!' print.</pre>
+
+<h2>Variables and types</h2>
+<pre>count := 42.               "inferred as Integer"
+name : String := 'Ada'.
+nick : String? := nil.     "? allows nil"
+(nick ifNil: ['guest']) print.   "guest"</pre>
+
+<h2>Recursive Fibonacci</h2>
+<pre>Integer &gt;&gt; fib : Integer [
+    self &lt; 2 ifTrue: [^ self].
+    ^ (self - 1) fib + (self - 2) fib
+]
+
+10 fib print.   "55"</pre>
+
+<h2>Iterative Fibonacci</h2>
+<pre>a := 0.
+b := 1.
+10 timesRepeat: [
+    a print.
+    next := a + b.
+    a := b.
+    b := next
+].</pre>
+
+<h2>Factorial</h2>
+<pre>Integer &gt;&gt; factorial : Integer [
+    self &lt;= 1 ifTrue: [^ 1].
+    ^ self * (self - 1) factorial
+]
+
+5 factorial print.   "120"</pre>
+
+<h2>Lists and blocks</h2>
+<pre>numbers := #(1 2 3 4 5).
+evens := numbers select: [:n | n % 2 = 0].
+(evens collect: [:n | n * n]) print.   "#(4 16)"</pre>
+
+<h2>Classes</h2>
+<pre>Object subclass: Person [
+    name : String.
+    greet : String [ ^ 'Hi, ', name ]
+]
+
+(Person name: 'Ada') greet print.   "Hi, Ada"</pre>
+</main>
+</body>
+</html>
